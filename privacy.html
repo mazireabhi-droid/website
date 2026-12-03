@@ -5,22 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy Policy · Nath Foundation apps · Abhinath Engineering and Consultants LLP</title>
 <link rel="icon" href="mark.png">
+<meta name="theme-color" content="#0C0A07">
 <style>
-  body { margin: 0; background: #0c0a07; color: #efe6d4; font: 17px/1.7 "Segoe UI", system-ui, sans-serif; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
-  a { color: #e9b13a; }
-  h1 { font-family: Georgia, serif; font-weight: 400; color: #e9b13a; font-size: 2rem; margin: 0 0 6px; }
-  h2 { font-family: Georgia, serif; font-weight: 400; font-size: 1.3rem; margin: 32px 0 8px; }
-  p, li { color: #d8cdb8; }
-  .muted { color: #a99c84; font-size: 0.95rem; }
-  header { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-  header img { width: 36px; }
-  header a { text-decoration: none; font-family: Georgia, serif; font-size: 1.3rem; }
+  :root { --black:#0C0A07; --vanilla:#FFF4D6; --paper:#FFFAEB; --orange:#FC6C26; --rust:#B0420B; --ink:#21150B; --muted:#5B4630; --v-muted:#B9AA8A; color-scheme: light; }
+  html { background: var(--black); }
+  body { margin: 0; background: var(--black); color: var(--ink); font: 17px/1.7 "Segoe UI", system-ui, Roboto, sans-serif; }
+  .top { color: var(--vanilla); }
+  .top .in, .sheet .in { max-width: 760px; margin: 0 auto; padding-inline: 20px; }
+  .sheet { background: var(--vanilla); border-radius: 28px 28px 0 0; padding: 36px 0 56px; }
+  a { color: var(--rust); text-underline-offset: 3px; }
+  h1, h2 { font-family: Georgia, serif; font-weight: 400; }
+  h2 { color: var(--ink); border-left: 4px solid var(--orange); padding-left: 12px; }
+  .top .in { display: flex; align-items: center; gap: 10px; padding-block: 18px; }
+  .top img { width: 36px; }
+  .top a { color: var(--vanilla); text-decoration: none; font-family: Georgia, serif; font-size: 1.3rem; }
+  h1 { font-size: 2rem; margin: 0 0 6px; color: var(--ink); }
+  h2 { font-size: 1.3rem; margin: 32px 0 8px; }
+  p, li { color: var(--ink); }
+  .muted { color: var(--muted); font-size: 0.95rem; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><img src="mark.png" alt=""><a href="index.html">Nath Foundation</a></header>
+<header class="top"><div class="in"><img src="mark.png" alt=""><a href="index.html">Nath Foundation</a></div></header>
+<main class="sheet"><div class="in">
 
   <h1>Privacy Policy</h1>
   <p class="muted">Last updated: 12 November 2026</p>
@@ -58,6 +65,6 @@
   Flat no. 2, Final Plot 751, S. No. 165, Shivajinagar, Pune, Maharashtra 411005, India<br>
   Email: <a href="mailto:abhinath.engineering@gmail.com">abhinath.engineering@gmail.com</a><br>
   Phone: <a href="tel:+917219491383">+91 72194 91383</a></p>
-</div>
+</div></main>
 </body>
 </html>

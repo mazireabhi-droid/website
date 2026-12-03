@@ -3,207 +3,299 @@
 <title>Nath Foundation · an initiative of Abhinath Engineering and Consultants LLP</title>
 <meta name="description" content="Nath Foundation is an initiative of Abhinath Engineering and Consultants LLP, Pune: social work, education apps and videos, and Advaita philosophy.">
 <link rel="icon" href="mark.png">
+<meta name="theme-color" content="#0C0A07">
 <style>body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@300;400;600&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap">
 <style>
-/* Layout: one gold thread runs down the page from the hero spiral, and each pillar hangs off it. Single dark world, taken from the logo. */
+/* Burnt orange + vanilla. Logo and hero video stay on black, exactly as before.
+   Structure: dark identity band (nav, hero, three paths) → vanilla chapters → dark Darshan panel → vanilla channel/apps and join → dark footer.
+   Contrast: #FC6C26 is used as text only on black (6.9:1); on vanilla it is a fill, and text uses rust #B0420B (≥4.8:1). */
 :root {
-  --ink: #0c0a07;
-  --surface: #16120c;
-  --raise: #1e1810;
-  --line: rgba(233, 177, 58, 0.18);
-  --gold: #e9b13a;
-  --gold-deep: #b9862a;
-  --text: #efe6d4;
-  --muted: #a99c84;
-  --placeholder: #7e9bb3;
+  --black: #0C0A07;
+  --black-2: #17110B;
+  --black-3: #211910;
+  --vanilla: #FFF4D6;
+  --paper: #FFFAEB;
+  --cream: #F8E9C2;
+  --orange: #FC6C26;
+  --orange-soft: rgba(252, 108, 38, 0.14);
+  --rust: #B0420B;
+  --ink: #21150B;
+  --muted: #5B4630;
+  --v-muted: #B9AA8A;
+  --line: rgba(33, 21, 11, 0.12);
+  --line-d: rgba(255, 244, 214, 0.12);
+  --shadow: 0 1px 2px rgba(33, 21, 11, 0.06), 0 10px 30px rgba(33, 21, 11, 0.07);
   --display: "Marcellus", "Cormorant Garamond", Georgia, serif;
   --body: "Mukta", "Segoe UI", system-ui, sans-serif;
   --sanskrit: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", "Mukta", serif;
   --step-0: 1.0625rem;
-  --step-1: 1.25rem;
-  --step-2: 1.6rem;
-  --step-3: clamp(2rem, 4vw, 2.8rem);
-  --step-4: clamp(2.6rem, 6.4vw, 4.6rem);
-  --gutter: clamp(16px, 4vw, 48px);
-  color-scheme: dark;
+  --step-1: 1.2rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(2rem, 4.2vw, 3rem);
+  --step-4: clamp(2.7rem, 6.6vw, 4.9rem);
+  --gutter: clamp(18px, 4vw, 48px);
+  --outer: clamp(8px, 2vw, 24px);
+  --r: 18px;
+  --r-lg: clamp(24px, 3vw, 36px);
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--black); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  background: var(--ink);
-  color: var(--text);
-  font-family: var(--body);
-  font-size: var(--step-0);
-  line-height: 1.65;
-  font-weight: 300;
-}
-a { color: var(--gold); }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+body { background: var(--black); color: var(--ink); font-family: var(--body); font-size: var(--step-0); line-height: 1.65; font-weight: 400; }
+::selection { background: rgba(252, 108, 38, 0.3); }
+a { color: var(--rust); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.12; }
 p { margin: 0; }
 .wrap { max-width: 1180px; margin-inline: auto; padding-inline: var(--gutter); }
-.eyebrow { font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 400; }
-.lede { color: var(--muted); max-width: 62ch; font-size: var(--step-1); }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--rust); font-weight: 600; }
+.lede { color: var(--muted); max-width: 60ch; font-size: var(--step-1); }
+.label { display: block; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 
-/* nav */
-header.nav {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-  background: color-mix(in srgb, var(--ink) 86%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--gold); font-family: var(--display); font-size: 1.5rem; }
+/* ---------- dark surfaces (identity band, Darshan, footer) ---------- */
+.dark { background: var(--black); color: var(--vanilla); }
+.dark h1, .dark h2, .dark h3 { color: var(--vanilla); }
+.dark .eyebrow { color: var(--orange); }
+.dark .lede, .dark p { color: var(--v-muted); }
+.dark .label { color: var(--v-muted); }
+.dark a { color: var(--orange); }
+
+/* ---------- nav: always black, so the logo is always on black ---------- */
+header.nav { position: sticky; top: 0; z-index: 20; background: rgba(12, 10, 7, 0.88);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-d); padding-top: env(safe-area-inset-top, 0px); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--vanilla); font-family: var(--display); font-size: 1.5rem; }
 .brand img { width: 42px; height: auto; }
-.nav .wrap { padding-block: 8px; }
 .tri { position: relative; width: 150px; height: 50px; flex: none; }
 .tri-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.tri-lines path { fill: none; stroke: var(--gold-deep); stroke-width: 1; opacity: 0.7; }
-.tri-lines .v { fill: var(--ink); stroke: var(--gold); stroke-width: 1.4; transition: fill .2s; }
-.tri-lines .v.on { fill: var(--gold); }
-.tri a { position: absolute; color: var(--muted); text-decoration: none; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1; white-space: nowrap; transition: color .2s; }
-.tri a:hover, .tri a.on { color: var(--gold); }
+.tri-lines path { fill: none; stroke: var(--orange); stroke-width: 1; opacity: 0.55; }
+.tri-lines .v { fill: var(--black); stroke: var(--orange); stroke-width: 1.4; transition: fill .2s; }
+.tri-lines .v.on { fill: var(--orange); }
+.tri a { position: absolute; color: var(--v-muted); text-decoration: none; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1; white-space: nowrap; transition: color .2s; }
+.tri a:hover, .tri a.on { color: var(--orange); }
 .tri .t-darshan { left: 50%; top: 1px; transform: translateX(-50%); }
 .tri .t-seva { right: 98px; top: 41px; }
 .tri .t-shiksha { left: 98px; top: 41px; }
 @media (max-width: 440px) { .nav .brand { font-size: 1.2rem; gap: 8px; } .nav .brand img { width: 32px; } .nav .wrap { gap: 10px; } }
 
-/* hero */
-.hero { position: relative; padding-block: clamp(36px, 7vw, 88px) clamp(40px, 6vw, 72px); overflow: hidden; }
+/* ---------- hero (black, video exactly as before) ---------- */
+.hero { position: relative; padding-block: clamp(36px, 7vw, 88px) clamp(36px, 6vw, 64px); overflow: hidden; }
 .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
 .hero-copy { display: grid; gap: 22px; min-width: 0; }
-.hero h1 { font-size: var(--step-4); color: var(--text); }
-.hero h1 em { font-style: normal; color: var(--gold); }
+.hero h1 { font-size: var(--step-4); }
+.hero h1 em { font-style: normal; color: var(--orange); }
+.hero .lede { color: var(--v-muted); }
 .hero-media { position: relative; aspect-ratio: 16 / 9; max-width: 100%; min-width: 0; }
 .hero-media video { width: 100%; height: 100%; object-fit: cover; display: block;
   -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 55%, transparent 100%);
           mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 55%, transparent 100%); }
-.actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; text-decoration: none;
-  font-family: var(--body); font-size: 0.98rem; font-weight: 400; border: 1px solid var(--gold); cursor: pointer; }
-.btn.solid { background: var(--gold); color: var(--ink); }
-.btn.solid:hover { background: #f3c45a; }
-.btn.ghost { background: transparent; color: var(--gold); }
-.btn.ghost:hover { background: rgba(233,177,58,0.08); }
-.motto { font-size: 0.8rem; letter-spacing: 0.34em; color: var(--muted); text-transform: uppercase; }
+.motto { font-size: 0.8rem; letter-spacing: 0.34em; color: var(--v-muted); text-transform: uppercase; font-weight: 600; }
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero-media { order: -1; } }
 
-/* thread + sections */
-section { padding-block: clamp(56px, 9vw, 112px); border-top: 1px solid var(--line); }
-.sec-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 5vw, 52px); }
-.sec-head h2 { font-size: var(--step-3); }
+/* buttons */
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; text-decoration: none;
+  font-family: var(--body); font-size: 0.98rem; font-weight: 600; border: 1.5px solid transparent; cursor: pointer; transition: background-color .2s, transform .2s, border-color .2s; }
+.btn.solid { background: var(--orange); color: var(--black); }
+.btn.solid:hover { background: #FF8243; transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--vanilla); border-color: rgba(255, 244, 214, 0.4); }
+.btn.ghost:hover { border-color: var(--orange); color: var(--orange); }
+.btn.line { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.btn.line:hover { border-color: var(--orange); }
+.btn.wa::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #25D366; box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.22); }
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
 
-/* three paths */
-.paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 28px); }
-.path { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 22px 26px; display: grid; gap: 12px; align-content: start; min-width: 0; text-decoration: none; color: inherit; transition: border-color .25s, transform .25s; }
-.path:hover { border-color: rgba(233,177,58,0.5); transform: translateY(-2px); }
+/* ---------- three paths (still on black: the map of the site) ---------- */
+.paths-sec { padding-block: clamp(20px, 3vw, 32px) clamp(56px, 8vw, 88px); border-top: 1px solid var(--line-d); }
+.sec-head { display: grid; gap: 12px; margin-bottom: clamp(24px, 4vw, 40px); }
+.sec-head h2 { font-size: var(--step-3); }
+.paths-sec .sec-head { padding-top: clamp(32px, 5vw, 56px); }
+.paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 22px); }
+.path { background: var(--black-2); border: 1px solid var(--line-d); border-radius: var(--r); padding: 20px 22px 24px; display: grid; gap: 10px; align-content: start; min-width: 0;
+  text-decoration: none; color: inherit; transition: border-color .25s, transform .25s, background .25s; }
+.path:hover { border-color: rgba(252, 108, 38, 0.6); background: var(--black-3); transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .path:hover { transform: none; } }
-.path canvas { width: 100%; height: 150px; display: block; }
-.path .skt { font-family: var(--sanskrit); color: var(--gold); font-size: 1.15rem; }
+.path .p-top { display: flex; justify-content: space-between; align-items: baseline; }
+.path .num { font-family: var(--display); color: var(--orange); font-size: 1.05rem; letter-spacing: 0.08em; }
+.path .skt { font-family: var(--sanskrit); color: var(--orange); font-size: 1.15rem; }
+.path canvas { width: 100%; height: 140px; display: block; }
 .path h3 { font-size: var(--step-2); letter-spacing: 0.14em; }
-.path p { color: var(--muted); }
-.path .more { color: var(--gold); font-size: 0.92rem; }
+.path p { color: var(--v-muted); }
+.path .more { color: var(--orange); font-size: 0.92rem; font-weight: 600; }
 @media (max-width: 860px) { .paths { grid-template-columns: 1fr; } }
 
-/* seva steps */
-.split { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
-.split > * { min-width: 0; }
-@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding-block: 18px; border-bottom: 1px solid var(--line); }
-.steps li::before { content: counter(s); font-family: var(--display); font-size: 1.7rem; color: var(--gold); line-height: 1; padding-top: 4px; }
-.steps b { font-weight: 600; color: var(--text); display: block; }
-.steps span { color: var(--muted); }
-.focus { display: grid; gap: 16px; }
-.focus .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; }
-.focus .card { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; }
-.focus .card .ci { width: 40px; height: 40px; color: var(--gold); grid-row: span 2; }
-.focus .card b { color: var(--gold); font-weight: 400; font-family: var(--display); font-size: 1.2rem; display: block; margin-bottom: 4px; }
+/* ---------- vanilla sheet: everything you read and use ---------- */
+.sheet { position: relative; background: var(--vanilla); border-radius: var(--r-lg); padding-bottom: clamp(8px, 2vw, 20px); }
+.chapter { padding-block: clamp(56px, 8vw, 104px); scroll-margin-top: 70px; }
+.chapter + .chapter { border-top: 1px solid var(--line); }
+.sheet > .chapter:first-child { padding-top: clamp(48px, 7vw, 88px); }
+
+/* chapter marker: black chip with orange number, echoing the logo */
+.ch-mark { display: inline-flex; align-items: center; gap: 10px; background: var(--black); color: var(--vanilla); border-radius: 999px; padding: 5px 14px 5px 6px; width: max-content;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.ch-mark b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: var(--black); font-family: var(--display); font-weight: 400; letter-spacing: 0; font-size: 0.95rem; }
+.ch-mark .skt { font-family: var(--sanskrit); letter-spacing: 0; text-transform: none; font-size: 0.95rem; color: var(--orange); font-weight: 400; }
+
+/* chapter head: title on the left, its verses grouped on the right */
+.ch-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; margin-bottom: clamp(36px, 5vw, 56px); }
+.ch-title { display: grid; gap: 16px; }
+.ch-title h2 { font-size: var(--step-3); color: var(--ink); }
+@media (max-width: 860px) { .ch-head { grid-template-columns: 1fr; } }
+/* phones: content first, the chapter's verses close it */
+@media (max-width: 860px) {
+  .ch-wrap { display: flex; flex-direction: column; }
+  .ch-wrap > .ch-head { display: contents; }
+  .ch-wrap .ch-title { margin-bottom: 30px; }
+  .ch-wrap .epigraph { order: 10; margin-top: 30px; }
+}
+
+/* epigraph: every verse now lives here, quieter than the content */
+.epigraph { background: var(--cream); border-radius: var(--r); padding: 20px 22px; border-left: 4px solid var(--orange); display: grid; gap: 18px; }
+.epigraph .v { display: grid; gap: 4px; }
+.epigraph .v + .v { border-top: 1px solid var(--line); padding-top: 16px; }
+.epigraph .sa { font-family: var(--sanskrit); color: var(--rust); font-size: 1.22rem; line-height: 1.5; }
+.epigraph .tr { font-family: var(--sanskrit); font-style: italic; color: var(--ink); font-size: 0.95rem; }
+.epigraph .mn { color: var(--muted); font-size: 0.98rem; }
+.epigraph .src { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust); font-weight: 600; }
+
+/* groups inside a chapter */
+.groups { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); }
+@media (max-width: 860px) { .groups { grid-template-columns: 1fr; } }
+.group { display: grid; gap: 14px; align-content: start; }
+.group-title { font-family: var(--display); font-size: 1.3rem; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.group-title::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--orange); }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+
+/* seva */
+.focus { display: grid; gap: 14px; }
+.focus .card { padding: 18px 20px; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; }
+.focus .card .ci { width: 40px; height: 40px; color: var(--rust); grid-row: span 2; }
+.focus .card b { color: var(--ink); font-weight: 400; font-family: var(--display); font-size: 1.2rem; display: block; margin-bottom: 4px; }
 .focus .card p { color: var(--muted); }
+.steps { list-style: none; margin: 0; padding: 6px 20px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 40px 44px 1fr; gap: 14px; padding-block: 16px; align-items: start; }
+.steps li + li { border-top: 1px solid var(--line); }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: var(--black); font-family: var(--display); font-size: 1.05rem; line-height: 1; }
+.steps li svg { width: 40px; height: 40px; color: var(--rust); }
+.steps b { font-weight: 600; color: var(--ink); display: block; }
+.steps span { color: var(--muted); }
+@media (max-width: 480px) { .steps li { grid-template-columns: 40px 1fr; } .steps li svg { display: none; } }
 
-/* shiksha explorer */
-.lab { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: clamp(16px, 2.4vw, 26px); display: grid; gap: 16px; }
-.lab-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-.tabs button { font: inherit; font-size: 0.92rem; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-.tabs button[aria-pressed="true"] { color: var(--ink); background: var(--gold); border-color: var(--gold); }
-.lab canvas { width: 100%; height: clamp(240px, 34vw, 360px); display: block; touch-action: none; cursor: ew-resize; }
-.readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-variant-numeric: tabular-nums; }
-.readout div { border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; }
-.readout small { display: block; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
-.readout strong { font-weight: 400; font-size: 1.35rem; color: var(--text); }
-.readout .d strong { color: var(--gold); }
-.lab .note { color: var(--muted); font-size: 0.98rem; }
-.lab label { color: var(--muted); font-size: 0.9rem; display: flex; gap: 12px; align-items: center; }
-.lab input[type=range] { flex: 1; accent-color: var(--gold); }
-.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.topics span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; color: var(--muted); }
-
-/* darshan */
-.darshan { text-align: center; position: relative; overflow: hidden; }
-.darshan canvas.rip { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.55; }
-.darshan .wrap { position: relative; display: grid; gap: 22px; justify-items: center; }
-.shloka { font-family: var(--sanskrit); font-size: clamp(2.1rem, 6vw, 4.2rem); color: var(--gold); line-height: 1.3; text-shadow: 0 0 28px rgba(233,150,40,0.35); }
-.translit { font-family: var(--sanskrit); font-style: italic; color: var(--text); font-size: var(--step-1); }
-.meaning { color: var(--muted); max-width: 52ch; font-size: var(--step-1); }
-.source { font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-.vakya { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 10px; width: 100%; max-width: 860px; text-align: left; }
-.vakya div { border-left: 1px solid var(--gold-deep); padding: 4px 0 4px 18px; }
-.vakya .s { font-family: var(--sanskrit); color: var(--gold); font-size: 1.5rem; }
-.vakya p { color: var(--muted); }
-@media (max-width: 640px) { .vakya { grid-template-columns: 1fr; } }
-
-/* watch */
-.film { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; max-width: 100%; background: #000; }
-.film video { width: 100%; height: 100%; display: block; }
-
-/* join */
-.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.ways > div { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: grid; gap: 8px; align-content: start; }
-.ways .wi { width: 44px; height: 44px; color: var(--gold); }
-.ways h3 { font-size: 1.35rem; color: var(--gold); }
-.ways p { color: var(--muted); }
-@media (max-width: 860px) { .ways { grid-template-columns: 1fr; } }
-.contact { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.contact > div { border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
-.contact small { display: block; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
-.todo { color: var(--placeholder); border-bottom: 1px dashed var(--placeholder); }
-@media (max-width: 720px) { .contact { grid-template-columns: 1fr; } }
-
-/* verses */
-.verse { display: grid; gap: 8px; padding: clamp(18px, 3vw, 28px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-block: clamp(28px, 4vw, 44px); text-align: center; justify-items: center; }
-.verse .sa { font-family: var(--sanskrit); color: var(--gold); font-size: clamp(1.45rem, 3.4vw, 2.2rem); line-height: 1.5; text-shadow: 0 0 22px rgba(233,150,40,0.25); max-width: 34ch; }
-.verse .tr { font-family: var(--sanskrit); font-style: italic; color: var(--text); font-size: 1.02rem; max-width: 60ch; }
-.verse .mn { color: var(--muted); max-width: 58ch; }
-.verse .src { font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); }
-.verse.left { text-align: left; justify-items: start; }
-
-/* branch grids with line symbols */
+/* subject cards (shiksha, light) */
 .branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .branches.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 960px) { .branches.five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .branches, .branches.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 420px) { .branches, .branches.five { grid-template-columns: 1fr; } }
-.branch { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.branch svg { width: 56px; height: 56px; color: var(--gold); }
-.branch h3 { font-size: 1.22rem; color: var(--text); }
-.branch .skt { font-family: var(--sanskrit); color: var(--gold); font-size: 1rem; }
+@media (max-width: 440px) { .branches, .branches.five { grid-template-columns: 1fr; } }
+.branch { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.branch .b-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.branch svg { width: 48px; height: 48px; color: var(--rust); }
+.branch h3 { font-size: 1.22rem; color: var(--ink); }
+.branch .skt { font-family: var(--sanskrit); color: var(--rust); font-size: 1rem; }
 .branch p { color: var(--muted); font-size: 0.98rem; line-height: 1.55; }
-.branch .eg { font-size: 0.86rem; color: var(--gold-deep); }
+.branch .eg { font-size: 0.84rem; color: var(--rust); font-weight: 600; margin-top: 4px; }
 .ico { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ico .f { fill: currentColor; stroke: none; }
-.steps li { grid-template-columns: 52px 44px 1fr; }
-.steps li svg { width: 40px; height: 40px; color: var(--gold); }
-@media (max-width: 480px) { .steps li { grid-template-columns: 34px 1fr; } .steps li svg { display: none; } }
-.sub-head { font-family: var(--display); font-size: var(--step-2); margin: clamp(32px, 5vw, 52px) 0 18px; }
 
-footer { border-top: 1px solid var(--line); padding-block: 36px; }
-footer .fv { font-family: var(--sanskrit); color: var(--gold); font-size: 1.05rem; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.9rem; }
+/* derivative explorer: explanation and tool in one card */
+.lab { margin-top: clamp(28px, 4vw, 44px); padding: clamp(18px, 2.6vw, 30px); display: grid; gap: 16px; }
+.lab-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: end; }
+.lab-head h3 { font-size: var(--step-2); color: var(--ink); }
+.lab-head .lede { font-size: 1.02rem; grid-column: 1; }
+.lab-head .tabs { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+@media (max-width: 760px) { .lab-head { grid-template-columns: 1fr; } .lab-head .tabs { grid-column: 1; grid-row: auto; } }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { font: inherit; font-size: 0.92rem; font-weight: 600; background: var(--vanilla); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.tabs button:hover { border-color: var(--orange); }
+.tabs button[aria-pressed="true"] { color: var(--black); background: var(--orange); border-color: var(--orange); }
+.lab canvas { width: 100%; height: clamp(240px, 32vw, 360px); display: block; touch-action: none; cursor: ew-resize; background: var(--vanilla); border-radius: 12px; }
+.readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-variant-numeric: tabular-nums; }
+.readout div { background: var(--vanilla); border-radius: 12px; padding: 10px 14px; min-width: 0; }
+.readout small { display: block; color: var(--muted); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.readout strong { font-weight: 400; font-size: 1.35rem; color: var(--ink); }
+.readout .d { background: var(--black); }
+.readout .d small { color: var(--v-muted); }
+.readout .d strong { color: var(--orange); font-weight: 600; }
+.lab .note { color: var(--muted); font-size: 0.98rem; }
+.lab label { color: var(--muted); font-size: 0.9rem; display: flex; gap: 12px; align-items: center; }
+.lab input[type=range] { flex: 1; accent-color: var(--orange); }
+
+/* ---------- Darshan: a black panel inside the sheet ---------- */
+.darshan { margin: clamp(8px, 2vw, 20px) var(--outer); border-radius: var(--r-lg); position: relative; overflow: hidden; text-align: center; padding-block: clamp(56px, 8vw, 104px); scroll-margin-top: 70px; }
+.darshan canvas.rip { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.55; }
+.darshan .wrap { position: relative; display: grid; gap: 18px; justify-items: center; }
+.darshan .ch-mark { background: var(--black-3); }
+.shloka { font-family: var(--sanskrit); font-size: clamp(2.1rem, 6vw, 4.2rem); color: var(--orange); line-height: 1.3; text-shadow: 0 0 28px rgba(252, 108, 38, 0.35); margin-top: 8px; }
+.translit { font-family: var(--sanskrit); font-style: italic; color: var(--vanilla) !important; font-size: var(--step-1); }
+.meaning { max-width: 52ch; font-size: var(--step-1); }
+.source { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--v-muted); font-weight: 600; }
+.d-group { width: 100%; max-width: 980px; margin-top: clamp(28px, 4vw, 44px); display: grid; gap: 16px; text-align: left; }
+.d-group .group-title { color: var(--vanilla); justify-content: center; }
+.vakya { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vakya div { background: var(--black-2); border: 1px solid var(--line-d); border-radius: var(--r); padding: 16px 18px; }
+.vakya .s { font-family: var(--sanskrit); color: var(--orange); font-size: 1.45rem; display: block; margin-bottom: 4px; }
+@media (max-width: 640px) { .vakya { grid-template-columns: 1fr; } }
+.closing { border-top: 1px solid var(--line-d); padding-top: 18px; text-align: center; display: grid; gap: 4px; justify-items: center; }
+.closing .sa { font-family: var(--sanskrit); color: var(--orange); font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.closing .tr { font-family: var(--sanskrit); font-style: italic; color: var(--vanilla) !important; }
+.closing .src { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--v-muted); font-weight: 600; }
+.darshan .branch { background: var(--black-2); border-color: var(--line-d); box-shadow: none; }
+.darshan .branch h3 { color: var(--vanilla); }
+.darshan .branch svg, .darshan .branch .skt { color: var(--orange); }
+.darshan .branch p { color: var(--v-muted); }
+.dark .brand { color: var(--vanilla); }
+.dark .shloka { color: var(--orange); }
+.dark ul a { color: var(--vanilla); }
+.dark ul a:hover { color: var(--orange); }
+
+/* ---------- channel + apps ---------- */
+.duo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 26px); align-items: stretch; }
+@media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
+.duo > .card { padding: clamp(18px, 2.6vw, 28px); display: grid; gap: 14px; align-content: start; }
+.duo h2 { font-size: var(--step-2); color: var(--ink); }
+.film { display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; max-width: 100%; background: #000; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.topics span { background: var(--vanilla); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 0.88rem; color: var(--muted); }
+.apps-card { background: var(--black) !important; border-color: var(--black) !important; }
+.apps-card h2 { color: var(--vanilla); }
+.apps-card .eyebrow { color: var(--orange); }
+.apps-card .lede { color: var(--v-muted); font-size: 1.05rem; }
+.apps-card a { color: var(--orange); }
+.apps-card .soon { margin-top: auto; border-top: 1px solid var(--line-d); padding-top: 14px; color: var(--vanilla); }
+
+/* ---------- join ---------- */
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ways > div { padding: 20px; display: grid; gap: 8px; align-content: start; }
+.ways .w-top { display: flex; align-items: center; justify-content: space-between; }
+.ways .wi { width: 44px; height: 44px; color: var(--rust); }
+.ways .tag { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--rust); background: var(--orange-soft); border-radius: 999px; padding: 2px 10px; }
+.ways h3 { font-size: 1.35rem; color: var(--ink); }
+.ways p { color: var(--muted); }
+@media (max-width: 860px) { .ways { grid-template-columns: 1fr; } }
+.contact-card { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; }
+@media (max-width: 760px) { .contact-card { grid-template-columns: 1fr; } }
+.contact-card > div { padding: clamp(18px, 2.6vw, 28px); display: grid; gap: 14px; align-content: start; }
+.contact-card .reach { border-right: 1px solid var(--line); }
+@media (max-width: 760px) { .contact-card .reach { border-right: 0; border-bottom: 1px solid var(--line); } }
+.contact-card .office { background: var(--cream); }
+.contact-card .item a, .contact-card .item span { font-size: 1.08rem; overflow-wrap: anywhere; }
+.contact-card .item a { font-weight: 600; }
+.contact-card .item span { color: var(--ink); }
+
+/* ---------- footer ---------- */
+footer { padding-block: clamp(44px, 6vw, 64px) 32px; }
+footer .f-top { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; align-items: start; padding-bottom: 26px; border-bottom: 1px solid var(--line-d); }
+@media (max-width: 760px) { footer .f-top { grid-template-columns: 1fr; } }
+footer .fv { font-family: var(--sanskrit); color: var(--orange); font-size: 1.05rem; display: block; margin-top: 10px; }
+footer .motto { display: block; margin-top: 6px; }
+footer ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+footer ul a { color: var(--vanilla); text-decoration: none; }
+footer ul a:hover { color: var(--orange); }
+footer .f-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 18px; font-size: 0.85rem; color: var(--v-muted); }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -229,7 +321,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   <symbol id="i-satsang" viewBox="0 0 64 64"><g class="ico"><circle cx="16" cy="28" r="5"/><circle cx="32" cy="22" r="5"/><circle cx="48" cy="28" r="5"/><path d="M7 48c1-7 5-11 9-11s8 4 9 11M23 44c1-8 5-12 9-12s8 4 9 12M39 48c1-7 5-11 9-11s8 4 9 11"/><path d="M14 54h36"/></g></symbol>
 </svg>
 
-<header class="nav">
+<header class="nav dark">
   <div class="wrap">
     <a class="brand" href="#top"><img src="mark.png" alt="">Nath Foundation</a>
     <nav class="tri" aria-label="Three paths">
@@ -247,238 +339,285 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
 </header>
 
 <main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <span class="eyebrow">Nath Foundation · an initiative of Abhinath Engineering and Consultants LLP</span>
-        <h1>Three paths. <em>One reality.</em></h1>
-        <p class="lede">We stand with economically weaker families through self-help groups, make science, mathematics and every subject simple to see, and share the non-dual vision of Advaita. Three kinds of work, all growing from one centre.</p>
-        <div class="actions">
-          <a class="btn solid" href="https://www.youtube.com/results?search_query=Nath+Foundation" target="_blank" rel="noopener">Watch on YouTube</a>
-          <a class="btn ghost" href="#join">Get involved</a>
+  <!-- 1. Identity: who we are and the three paths (black, like the logo) -->
+  <div class="dark">
+    <div class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">Nath Foundation · an initiative of Abhinath Engineering and Consultants LLP</span>
+          <h1>Three paths. <em>One reality.</em></h1>
+          <p class="lede">We stand with economically weaker families through self-help groups, make science, mathematics and every subject simple to see, and share the non-dual vision of Advaita. Three kinds of work, all growing from one centre.</p>
+          <div class="actions">
+            <a class="btn solid" href="https://www.youtube.com/results?search_query=Nath+Foundation" target="_blank" rel="noopener">Watch on YouTube</a>
+            <a class="btn ghost" href="#join">Get involved</a>
+          </div>
+          <span class="motto">Serve · Learn · Realise</span>
         </div>
-        <span class="motto">Serve · Learn · Realise</span>
-      </div>
-      <div class="hero-media">
-        <video id="heroVid" src="hero-v3.mp4" poster="hero-v3.jpg" muted playsinline autoplay preload="auto" aria-label="The Nath Foundation spiral drawing itself from a single point"></video>
+        <div class="hero-media">
+          <video id="heroVid" src="hero-v3.mp4" poster="hero-v3.jpg" muted playsinline autoplay preload="auto" aria-label="The Nath Foundation spiral drawing itself from a single point"></video>
+        </div>
       </div>
     </div>
+
+    <section id="paths" class="paths-sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">The three spirals</span>
+          <h2>Each arm of the symbol is one path</h2>
+          <p class="lede">They start at the same point and return to it. Choose where you want to begin.</p>
+        </div>
+        <div class="paths">
+          <a class="path" href="#seva">
+            <span class="p-top"><span class="num">01</span><span class="skt">सेवा</span></span>
+            <canvas id="cvSeva" aria-hidden="true"></canvas>
+            <h3>SEVA</h3>
+            <p>Social work with economically weaker sections, built around self-help groups that come together and grow.</p>
+            <span class="more">How we work →</span>
+          </a>
+          <a class="path" href="#shiksha">
+            <span class="p-top"><span class="num">02</span><span class="skt">शिक्षा</span></span>
+            <canvas id="cvShiksha" aria-hidden="true"></canvas>
+            <h3>SHIKSHA</h3>
+            <p>Education across subjects: mathematics, physics, chemistry, biology, economics and general knowledge, explained through simulations and graphs you can watch move.</p>
+            <span class="more">Explore the subjects →</span>
+          </a>
+          <a class="path" href="#darshan">
+            <span class="p-top"><span class="num">03</span><span class="skt">दर्शन</span></span>
+            <canvas id="cvDarshan" aria-hidden="true"></canvas>
+            <h3>DARSHAN</h3>
+            <p>Advaita Vedanta: one consciousness in all. Conversations that connect people across every difference that seems to divide them.</p>
+            <span class="more">Read the verse →</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <section id="paths">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">The three spirals</span>
-        <h2>Each arm of the symbol is one path</h2>
-        <p class="lede">They start at the same point and return to it. Choose where you want to begin.</p>
-      </div>
-      <div class="paths">
-        <a class="path" href="#seva">
-          <canvas id="cvSeva" aria-hidden="true"></canvas>
-          <span class="skt">सेवा</span>
-          <h3>SEVA</h3>
-          <p>Social work with economically weaker sections, built around self-help groups that come together and grow.</p>
-          <span class="more">How we work →</span>
-        </a>
-        <a class="path" href="#shiksha">
-          <canvas id="cvShiksha" aria-hidden="true"></canvas>
-          <span class="skt">शिक्षा</span>
-          <h3>SHIKSHA</h3>
-          <p>Education across subjects: mathematics, physics, chemistry, biology, economics and general knowledge, explained through simulations and graphs you can watch move.</p>
-          <span class="more">Explore the subjects →</span>
-        </a>
-        <a class="path" href="#darshan">
-          <canvas id="cvDarshan" aria-hidden="true"></canvas>
-          <span class="skt">दर्शन</span>
-          <h3>DARSHAN</h3>
-          <p>Advaita Vedanta: one consciousness in all. Conversations that connect people across every difference that seems to divide them.</p>
-          <span class="more">Read the verse →</span>
-        </a>
-      </div>
-    </div>
-  </section>
+  <!-- 2. The work, chapter by chapter, then how to take part (vanilla sheet) -->
+  <div class="sheet">
 
-  <section id="seva">
-    <div class="wrap split">
-      <div class="sec-head">
-        <span class="eyebrow">Seva · सेवा</span>
-        <h2>Small groups, real savings, lasting change</h2>
-        <p class="lede">A self-help group is usually 10 to 20 people, often women from the same neighbourhood, who pool small savings and decide together how to use them. We help groups form, keep their books, and reach the next step.</p>
-        <div class="focus">
-          <div class="card"><svg class="ci" aria-hidden="true"><use href="#i-group"/></svg><b>Promote self-help groups</b><p>Guidance on forming a group, running meetings, keeping records and building trust between members.</p></div>
-          <div class="card"><svg class="ci" aria-hidden="true"><use href="#i-home"/></svg><b>Support weaker sections</b><p>Practical help for families who need it most, so that support turns into self-reliance.</p></div>
+    <section id="seva" class="chapter">
+      <div class="wrap ch-wrap">
+        <div class="ch-head">
+          <div class="ch-title">
+            <span class="ch-mark"><b>1</b>Seva <span class="skt">सेवा</span></span>
+            <h2>Small groups, real savings, lasting change</h2>
+            <p class="lede">A self-help group is usually 10 to 20 people, often women from the same neighbourhood, who pool small savings and decide together how to use them. We help groups form, keep their books, and reach the next step.</p>
+          </div>
+          <aside class="epigraph" aria-label="Verses for Seva">
+            <div class="v">
+              <p class="sa" lang="sa">परोपकाराय फलन्ति वृक्षाः परोपकाराय वहन्ति नद्यः ।<br>परोपकाराय दुहन्ति गावः परोपकारार्थमिदं शरीरम् ॥</p>
+              <p class="tr">paropakārāya phalanti vṛkṣāḥ paropakārāya vahanti nadyaḥ, paropakārāya duhanti gāvaḥ paropakārārtham idaṃ śarīram</p>
+              <p class="mn">Trees bear fruit for others, rivers flow for others, cows give milk for others. This body, too, is for the good of others.</p>
+              <span class="src">Subhāṣita</span>
+            </div>
+            <div class="v">
+              <p class="sa" lang="sa">संघे शक्तिः कलौ युगे</p>
+              <p class="tr">saṅghe śaktiḥ kalau yuge</p>
+              <p class="mn">In this age, strength lies in coming together. The idea at the heart of every self-help group.</p>
+              <span class="src">Subhāṣita</span>
+            </div>
+          </aside>
         </div>
-      </div>
-      <ol class="steps" aria-label="How a self-help group grows">
-        <li><svg aria-hidden="true"><use href="#i-group"/></svg><div><b>Form the group</b><span>Members from similar circumstances come together and agree on rules, a meeting day and a saving amount.</span></div></li>
-      </ol>
-    </div>
-    <div class="wrap">
-      <div class="verse">
-        <p class="sa" lang="sa">परोपकाराय फलन्ति वृक्षाः परोपकाराय वहन्ति नद्यः ।<br>परोपकाराय दुहन्ति गावः परोपकारार्थमिदं शरीरम् ॥</p>
-        <p class="tr">paropakārāya phalanti vṛkṣāḥ paropakārāya vahanti nadyaḥ, paropakārāya duhanti gāvaḥ paropakārārtham idaṃ śarīram</p>
-        <p class="mn">Trees bear fruit for others, rivers flow for others, cows give milk for others. This body, too, is for the good of others.</p>
-        <span class="src">Subhāṣita</span>
-      </div>
-      <div class="verse">
-        <p class="sa" lang="sa">संघे शक्तिः कलौ युगे</p>
-        <p class="tr">saṅghe śaktiḥ kalau yuge</p>
-        <p class="mn">In this age, strength lies in coming together. The idea at the heart of every self-help group.</p>
-        <span class="src">Subhāṣita</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="shiksha">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Shiksha · शिक्षा</span>
-        <h2>Every subject, made visible</h2>
-        <p class="lede">From the slope of a curve to the path of a planet, ideas are easier to hold when you can see them move. Shiksha covers the whole spread of education through simulations, graphs and plain explanations.</p>
-      </div>
-      <div class="verse">
-        <p class="sa" lang="sa">न हि ज्ञानेन सदृशं पवित्रमिह विद्यते</p>
-        <p class="tr">na hi jñānena sadṛśaṃ pavitram iha vidyate</p>
-        <p class="mn">Nothing in this world purifies like knowledge.</p>
-        <span class="src">Bhagavad Gītā 4.38</span>
-      </div>
-      <div class="branches" aria-label="Subjects">
-        <div class="branch"><svg aria-hidden="true"><use href="#i-math"/></svg><span class="skt">गणित</span><h3>Mathematics</h3><p>Limits, derivatives, integrals, geometry and probability, built up step by step.</p><span class="eg">Try the explorer below</span></div>
-        <div class="branch"><svg aria-hidden="true"><use href="#i-physics"/></svg><span class="skt">भौतिकी</span><h3>Physics</h3><p>Motion, forces, energy, waves and light, simulated so the equations make sense.</p><span class="eg">Projectiles · Pendulums · Waves</span></div>
-        <div class="branch"><svg aria-hidden="true"><use href="#i-chem"/></svg><span class="skt">रसायन</span><h3>Chemistry</h3><p>Atoms, bonds and reactions, with the reasons behind what happens in the flask.</p><span class="eg">Periodic trends · Reaction rates</span></div>
-        <div class="branch"><svg aria-hidden="true"><use href="#i-bio"/></svg><span class="skt">जीवविज्ञान</span><h3>Biology</h3><p>Cells, genetics, the human body and ecosystems, explained from the inside out.</p><span class="eg">DNA · Population growth</span></div>
-        <div class="branch"><svg aria-hidden="true"><use href="#i-econ"/></svg><span class="skt">अर्थशास्त्र</span><h3>Economics</h3><p>Supply and demand, marginal thinking, inflation and growth, using real graphs.</p><span class="eg">Marginal cost · Elasticity</span></div>
-        <div class="branch"><svg aria-hidden="true"><use href="#i-earth"/></svg><span class="skt">सामान्य ज्ञान</span><h3>General knowledge</h3><p>Earth, space, history of ideas and how things work in everyday life.</p><span class="eg">Seasons · Climate · Inventions</span></div>
-      </div>
-      <h3 class="sub-head">Try one: see the derivative</h3>
-      <p class="lede" style="margin-bottom:18px">A derivative is the slope of the tangent line at a point. Drag across the graph and watch the slope change. The last tab shows the same idea in economics: marginal cost is the derivative of total cost.</p>
-      <div class="lab">
-        <div class="lab-top">
-          <div class="tabs" role="group" aria-label="Function">
-            <button type="button" id="fSin" aria-pressed="true">f(x) = sin x</button>
-            <button type="button" id="fSq" aria-pressed="false">f(x) = x²</button>
-            <button type="button" id="fCost" aria-pressed="false">Total cost C(q)</button>
+        <div class="groups">
+          <div class="group">
+            <h3 class="group-title">What we do</h3>
+            <div class="focus">
+              <div class="card"><svg class="ci" aria-hidden="true"><use href="#i-group"/></svg><b>Promote self-help groups</b><p>Guidance on forming a group, running meetings, keeping records and building trust between members.</p></div>
+              <div class="card"><svg class="ci" aria-hidden="true"><use href="#i-home"/></svg><b>Support weaker sections</b><p>Practical help for families who need it most, so that support turns into self-reliance.</p></div>
+            </div>
+          </div>
+          <div class="group">
+            <h3 class="group-title">How a group grows</h3>
+            <ol class="steps card" aria-label="How a self-help group grows">
+              <li><svg aria-hidden="true"><use href="#i-group"/></svg><div><b>Form the group</b><span>Members from similar circumstances come together and agree on rules, a meeting day and a saving amount.</span></div></li>
+            </ol>
           </div>
         </div>
-        <canvas id="cvLab" aria-label="Graph of the selected function with its tangent line"></canvas>
-        <label for="xSlider"><span id="xName">x</span><input type="range" id="xSlider" min="0" max="1000" value="300"></label>
-        <div class="readout">
-          <div><small id="lblX">x</small><strong id="valX">0</strong></div>
-          <div><small id="lblF">f(x)</small><strong id="valF">0</strong></div>
-          <div class="d"><small id="lblD">f′(x), slope</small><strong id="valD">0</strong></div>
+      </div>
+    </section>
+
+    <section id="shiksha" class="chapter">
+      <div class="wrap ch-wrap">
+        <div class="ch-head">
+          <div class="ch-title">
+            <span class="ch-mark"><b>2</b>Shiksha <span class="skt">शिक्षा</span></span>
+            <h2>Every subject, made visible</h2>
+            <p class="lede">From the slope of a curve to the path of a planet, ideas are easier to hold when you can see them move. Shiksha covers the whole spread of education through simulations, graphs and plain explanations.</p>
+          </div>
+          <aside class="epigraph" aria-label="Verses for Shiksha">
+            <div class="v">
+              <p class="sa" lang="sa">न हि ज्ञानेन सदृशं पवित्रमिह विद्यते</p>
+              <p class="tr">na hi jñānena sadṛśaṃ pavitram iha vidyate</p>
+              <p class="mn">Nothing in this world purifies like knowledge.</p>
+              <span class="src">Bhagavad Gītā 4.38</span>
+            </div>
+            <div class="v">
+              <p class="sa" lang="sa">सा विद्या या विमुक्तये</p>
+              <p class="tr">sā vidyā yā vimuktaye</p>
+              <p class="mn">True knowledge is that which sets one free.</p>
+              <span class="src">Viṣṇu Purāṇa 1.19.41</span>
+            </div>
+          </aside>
         </div>
-        <p class="note" id="labNote"></p>
+        <div class="group">
+          <h3 class="group-title">Subjects</h3>
+          <div class="branches" aria-label="Subjects">
+            <div class="branch"><span class="b-top"><svg aria-hidden="true"><use href="#i-math"/></svg><span class="skt">गणित</span></span><h3>Mathematics</h3><p>Limits, derivatives, integrals, geometry and probability, built up step by step.</p><span class="eg">Try the explorer below</span></div>
+            <div class="branch"><span class="b-top"><svg aria-hidden="true"><use href="#i-physics"/></svg><span class="skt">भौतिकी</span></span><h3>Physics</h3><p>Motion, forces, energy, waves and light, simulated so the equations make sense.</p><span class="eg">Projectiles · Pendulums · Waves</span></div>
+            <div class="branch"><span class="b-top"><svg aria-hidden="true"><use href="#i-chem"/></svg><span class="skt">रसायन</span></span><h3>Chemistry</h3><p>Atoms, bonds and reactions, with the reasons behind what happens in the flask.</p><span class="eg">Periodic trends · Reaction rates</span></div>
+            <div class="branch"><span class="b-top"><svg aria-hidden="true"><use href="#i-bio"/></svg><span class="skt">जीवविज्ञान</span></span><h3>Biology</h3><p>Cells, genetics, the human body and ecosystems, explained from the inside out.</p><span class="eg">DNA · Population growth</span></div>
+            <div class="branch"><span class="b-top"><svg aria-hidden="true"><use href="#i-econ"/></svg><span class="skt">अर्थशास्त्र</span></span><h3>Economics</h3><p>Supply and demand, marginal thinking, inflation and growth, using real graphs.</p><span class="eg">Marginal cost · Elasticity</span></div>
+            <div class="branch"><span class="b-top"><svg aria-hidden="true"><use href="#i-earth"/></svg><span class="skt">सामान्य ज्ञान</span></span><h3>General knowledge</h3><p>Earth, space, history of ideas and how things work in everyday life.</p><span class="eg">Seasons · Climate · Inventions</span></div>
+          </div>
+        </div>
+        <div class="lab card">
+          <div class="lab-head">
+            <h3>Try one: see the derivative</h3>
+            <p class="lede">A derivative is the slope of the tangent line at a point. Drag across the graph and watch the slope change. The last tab shows the same idea in economics: marginal cost is the derivative of total cost.</p>
+            <div class="tabs" role="group" aria-label="Function">
+              <button type="button" id="fSin" aria-pressed="true">f(x) = sin x</button>
+              <button type="button" id="fSq" aria-pressed="false">f(x) = x²</button>
+              <button type="button" id="fCost" aria-pressed="false">Total cost C(q)</button>
+            </div>
+          </div>
+          <canvas id="cvLab" aria-label="Graph of the selected function with its tangent line"></canvas>
+          <label for="xSlider"><span id="xName">x</span><input type="range" id="xSlider" min="0" max="1000" value="300"></label>
+          <div class="readout">
+            <div><small id="lblX">x</small><strong id="valX">0</strong></div>
+            <div><small id="lblF">f(x)</small><strong id="valF">0</strong></div>
+            <div class="d"><small id="lblD">f′(x), slope</small><strong id="valD">0</strong></div>
+          </div>
+          <p class="note" id="labNote"></p>
+        </div>
       </div>
-      <div class="verse">
-        <p class="sa" lang="sa">सा विद्या या विमुक्तये</p>
-        <p class="tr">sā vidyā yā vimuktaye</p>
-        <p class="mn">True knowledge is that which sets one free.</p>
-        <span class="src">Viṣṇu Purāṇa 1.19.41</span>
-      </div>
-      <div class="topics" aria-label="Topics on the channel">
-        <span>Derivatives</span><span>Integration</span><span>Probability</span><span>Newton's laws</span><span>Waves and sound</span><span>Chemical bonding</span><span>Genetics</span><span>Ecosystems</span><span>Supply and demand</span><span>Compound growth</span><span>Solar system</span>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="darshan" class="darshan">
-    <canvas class="rip" id="cvRip" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <span class="eyebrow">Darshan · दर्शन</span>
-      <p class="shloka" lang="sa">एकं सद्विप्रा बहुधा वदन्ति</p>
-      <p class="translit">ekaṃ sad viprā bahudhā vadanti</p>
-      <p class="meaning">Truth is one; the wise call it by many names.</p>
-      <span class="source">Ṛgveda 1.164.46</span>
-      <h3 class="sub-head" style="margin-bottom:0">The four Mahāvākyas</h3>
-      <div class="vakya">
-        <div><span class="s" lang="sa">प्रज्ञानं ब्रह्म</span><p>Prajñānaṃ brahma. Consciousness is Brahman. Aitareya Upaniṣad, Ṛgveda</p></div>
-        <div><span class="s" lang="sa">अहं ब्रह्मास्मि</span><p>Ahaṃ brahmāsmi. I am Brahman. Bṛhadāraṇyaka Upaniṣad 1.4.10, Yajurveda</p></div>
-        <div><span class="s" lang="sa">तत्त्वमसि</span><p>Tat tvam asi. You are That. Chāndogya Upaniṣad 6.8.7, Sāmaveda</p></div>
-        <div><span class="s" lang="sa">अयमात्मा ब्रह्म</span><p>Ayam ātmā brahma. This Self is Brahman. Māṇḍūkya Upaniṣad 2, Atharvaveda</p></div>
+    <section id="darshan" class="darshan dark">
+      <canvas class="rip" id="cvRip" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <span class="ch-mark"><b>3</b>Darshan <span class="skt">दर्शन</span></span>
+        <p class="shloka" lang="sa">एकं सद्विप्रा बहुधा वदन्ति</p>
+        <p class="translit">ekaṃ sad viprā bahudhā vadanti</p>
+        <p class="meaning">Truth is one; the wise call it by many names.</p>
+        <span class="source">Ṛgveda 1.164.46</span>
+        <div class="d-group">
+          <h3 class="group-title">The four Mahāvākyas</h3>
+          <div class="vakya">
+            <div><span class="s" lang="sa">प्रज्ञानं ब्रह्म</span><p>Prajñānaṃ brahma. Consciousness is Brahman. Aitareya Upaniṣad, Ṛgveda</p></div>
+            <div><span class="s" lang="sa">अहं ब्रह्मास्मि</span><p>Ahaṃ brahmāsmi. I am Brahman. Bṛhadāraṇyaka Upaniṣad 1.4.10, Yajurveda</p></div>
+            <div><span class="s" lang="sa">तत्त्वमसि</span><p>Tat tvam asi. You are That. Chāndogya Upaniṣad 6.8.7, Sāmaveda</p></div>
+            <div><span class="s" lang="sa">अयमात्मा ब्रह्म</span><p>Ayam ātmā brahma. This Self is Brahman. Māṇḍūkya Upaniṣad 2, Atharvaveda</p></div>
+          </div>
+          <div class="closing">
+            <p class="sa" lang="sa">ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः</p>
+            <p class="tr">brahma satyaṃ jagan mithyā jīvo brahmaiva nāparaḥ</p>
+            <p class="mn">Brahman alone is real, the world is appearance, and the individual self is not other than Brahman.</p>
+            <span class="src">Attributed to Ādi Śaṅkarācārya</span>
+          </div>
+        </div>
+        <div class="d-group">
+          <h3 class="group-title">Areas of study</h3>
+          <div class="branches five" aria-label="Areas of study">
+            <div class="branch"><svg aria-hidden="true"><use href="#i-bindu"/></svg><span class="skt">अद्वैत</span><h3>Advaita Vedānta</h3><p>Non-duality: one reality appearing as many.</p></div>
+            <div class="branch"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="skt">उपनिषद्</span><h3>Upaniṣads</h3><p>Reading the source texts, verse by verse.</p></div>
+            <div class="branch"><svg aria-hidden="true"><use href="#i-wheel"/></svg><span class="skt">भगवद्गीता</span><h3>Bhagavad Gītā</h3><p>Action, devotion and knowledge in daily life.</p></div>
+            <div class="branch"><svg aria-hidden="true"><use href="#i-diya"/></svg><span class="skt">ध्यान</span><h3>Dhyāna</h3><p>Meditation and self-inquiry: who am I?</p></div>
+            <div class="branch"><svg aria-hidden="true"><use href="#i-satsang"/></svg><span class="skt">सत्सङ्ग</span><h3>Satsaṅga</h3><p>Coming together in good company to question and reflect.</p></div>
+          </div>
+        </div>
       </div>
-      <div class="verse" style="width:100%">
-        <p class="sa" lang="sa">ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः</p>
-        <p class="tr">brahma satyaṃ jagan mithyā jīvo brahmaiva nāparaḥ</p>
-        <p class="mn">Brahman alone is real, the world is appearance, and the individual self is not other than Brahman.</p>
-        <span class="src">Attributed to Ādi Śaṅkarācārya</span>
-      </div>
-      <div class="branches five" style="width:100%;text-align:left" aria-label="Areas of study">
-        <div class="branch"><svg aria-hidden="true"><use href="#i-bindu"/></svg><span class="skt">अद्वैत</span><h3>Advaita Vedānta</h3><p>Non-duality: one reality appearing as many.</p></div>
-        <div class="branch"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="skt">उपनिषद्</span><h3>Upaniṣads</h3><p>Reading the source texts, verse by verse.</p></div>
-        <div class="branch"><svg aria-hidden="true"><use href="#i-wheel"/></svg><span class="skt">भगवद्गीता</span><h3>Bhagavad Gītā</h3><p>Action, devotion and knowledge in daily life.</p></div>
-        <div class="branch"><svg aria-hidden="true"><use href="#i-diya"/></svg><span class="skt">ध्यान</span><h3>Dhyāna</h3><p>Meditation and self-inquiry: who am I?</p></div>
-        <div class="branch"><svg aria-hidden="true"><use href="#i-satsang"/></svg><span class="skt">सत्सङ्ग</span><h3>Satsaṅga</h3><p>Coming together in good company to question and reflect.</p></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="watch">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">The channel</span>
-        <h2>Watch the introduction</h2>
+    <section id="watch" class="chapter">
+      <div class="wrap duo">
+        <div class="card">
+          <span class="eyebrow">The channel</span>
+          <h2>Watch the introduction</h2>
+          <a class="film" href="https://www.youtube.com/results?search_query=Nath+Foundation" target="_blank" rel="noopener"><img src="intro-v3.jpg" alt="Nath Foundation introduction, watch on YouTube" style="width:100%;height:100%;object-fit:cover;display:block"></a>
+          <span class="label">Topics on the channel</span>
+          <div class="topics" aria-label="Topics on the channel">
+            <span>Derivatives</span><span>Integration</span><span>Probability</span><span>Newton's laws</span><span>Waves and sound</span><span>Chemical bonding</span><span>Genetics</span><span>Ecosystems</span><span>Supply and demand</span><span>Compound growth</span><span>Solar system</span>
+          </div>
+        </div>
+        <div class="card apps-card" id="apps">
+          <span class="eyebrow">Apps</span>
+          <h2>Engineering and learning apps</h2>
+          <p class="lede">We build small, focused apps for engineers and students: calculators and simulations that make technical ideas quick to use and easy to see. Our apps are published on Google Play by Abhinath Engineering and Consultants LLP under the developer name Nath Foundation.</p>
+          <p class="soon">New apps are coming soon. Read our <a href="privacy.html">privacy policy</a>.</p>
+        </div>
       </div>
-      <a class="film" href="https://www.youtube.com/results?search_query=Nath+Foundation" target="_blank" rel="noopener" style="display:block"><img src="intro-v3.jpg" alt="Nath Foundation introduction, watch on YouTube" style="width:100%;height:100%;object-fit:cover;display:block"></a>
-    </div>
-  </section>
+    </section>
 
-  <section id="apps">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Apps</span>
-        <h2>Engineering and learning apps</h2>
-        <p class="lede">We build small, focused apps for engineers and students: calculators and simulations that make technical ideas quick to use and easy to see. Our apps are published on Google Play by Abhinath Engineering and Consultants LLP under the developer name Nath Foundation.</p>
+    <section id="join" class="chapter">
+      <div class="wrap ch-wrap">
+        <div class="ch-head">
+          <div class="ch-title">
+            <span class="eyebrow">Walk the path with us</span>
+            <h2>Ways to get involved</h2>
+          </div>
+          <aside class="epigraph" aria-label="Verse">
+            <div class="v">
+              <p class="sa" lang="sa">अयं निजः परो वेति गणना लघुचेतसाम् ।<br>उदारचरितानां तु वसुधैव कुटुम्बकम् ॥</p>
+              <p class="tr">ayaṃ nijaḥ paro veti gaṇanā laghucetasām, udāracaritānāṃ tu vasudhaiva kuṭumbakam</p>
+              <p class="mn">"This one is mine, that one is a stranger" is how narrow minds count. For the large-hearted, the whole world is one family.</p>
+              <span class="src">Mahā Upaniṣad 6.71–72</span>
+            </div>
+          </aside>
+        </div>
+        <div class="ways">
+          <div class="card"><span class="w-top"><svg class="wi" aria-hidden="true"><use href="#i-group"/></svg><span class="tag">Seva</span></span><h3>Volunteer for Seva</h3><p>Help a self-help group with record keeping, training sessions or connecting members to government schemes.</p></div>
+          <div class="card"><span class="w-top"><svg class="wi" aria-hidden="true"><use href="#i-math"/></svg><span class="tag">Shiksha</span></span><h3>Learn with Shiksha</h3><p>Subscribe to the channel, bring your toughest concept, and suggest the next simulation.</p></div>
+          <div class="card"><span class="w-top"><svg class="wi" aria-hidden="true"><use href="#i-diya"/></svg><span class="tag">Darshan</span></span><h3>Join Darshan</h3><p>Take part in study circles and discussions on Advaita, open to anyone who is curious.</p></div>
+        </div>
+        <div class="contact-card card">
+          <div class="reach">
+            <h3 class="group-title">Reach us</h3>
+            <div class="item"><small class="label">Email</small><a href="mailto:abhinath.engineering@gmail.com">abhinath.engineering@gmail.com</a></div>
+            <div class="item"><small class="label">Phone / WhatsApp</small><a href="tel:+917219491383">+91 72194 91383</a></div>
+            <div class="actions"><a class="btn line wa" href="https://whatsapp.com/channel/0029Vb4bsGG4yltHsDshbt1h" target="_blank" rel="noopener">Follow our WhatsApp channel</a></div>
+          </div>
+          <div class="office">
+            <h3 class="group-title">Registered office</h3>
+            <div class="item"><small class="label">Registered entity</small><span>Abhinath Engineering and Consultants LLP<br>LLPIN: AAU-4766</span></div>
+            <div class="item"><small class="label">Registered address</small><span>Flat no. 2, Final Plot 751, S. No. 165, Shivajinagar, Pune, Maharashtra 411005, India</span></div>
+          </div>
+        </div>
       </div>
-      <p class="lede">New apps are coming soon. Read our <a href="privacy.html">privacy policy</a>.</p>
-    </div>
-  </section>
+    </section>
 
-  <section id="join">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Walk the path with us</span>
-        <h2>Ways to get involved</h2>
-      </div>
-      <div class="verse">
-        <p class="sa" lang="sa">अयं निजः परो वेति गणना लघुचेतसाम् ।<br>उदारचरितानां तु वसुधैव कुटुम्बकम् ॥</p>
-        <p class="tr">ayaṃ nijaḥ paro veti gaṇanā laghucetasām, udāracaritānāṃ tu vasudhaiva kuṭumbakam</p>
-        <p class="mn">"This one is mine, that one is a stranger" is how narrow minds count. For the large-hearted, the whole world is one family.</p>
-        <span class="src">Mahā Upaniṣad 6.71–72</span>
-      </div>
-      <div class="ways">
-        <div><svg class="wi" aria-hidden="true"><use href="#i-group"/></svg><h3>Volunteer for Seva</h3><p>Help a self-help group with record keeping, training sessions or connecting members to government schemes.</p></div>
-        <div><svg class="wi" aria-hidden="true"><use href="#i-math"/></svg><h3>Learn with Shiksha</h3><p>Subscribe to the channel, bring your toughest concept, and suggest the next simulation.</p></div>
-        <div><svg class="wi" aria-hidden="true"><use href="#i-diya"/></svg><h3>Join Darshan</h3><p>Take part in study circles and discussions on Advaita, open to anyone who is curious.</p></div>
-      </div>
-      <div class="contact">
-        <div><small>Email</small><a href="mailto:abhinath.engineering@gmail.com">abhinath.engineering@gmail.com</a></div>
-        <div><small>Phone / WhatsApp</small><a href="tel:+917219491383">+91 72194 91383</a></div>
-        <div><small>Registered entity</small><span>Abhinath Engineering and Consultants LLP<br>LLPIN: AAU-4766</span></div>
-      </div>
-      <div class="contact" style="grid-template-columns:1fr">
-        <div><small>Registered address</small><span>Flat no. 2, Final Plot 751, S. No. 165, Shivajinagar, Pune, Maharashtra 411005, India</span></div>
-      </div>
-    </div>
-  </section>
+  </div>
 </main>
 
-<footer>
+<footer class="dark">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="mark.png" alt="">Nath Foundation</a>
-    <span class="fv" lang="sa">सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः</span>
-    <span>Serve · Learn · Realise</span>
-  </div>
-  <div class="wrap" style="margin-top:14px;font-size:0.85rem">
-    <span>© 2026 Abhinath Engineering and Consultants LLP (LLPIN AAU-4766). Nath Foundation is an initiative of the LLP.</span>
-    <a href="privacy.html">Privacy policy</a>
+    <div class="f-top">
+      <div>
+        <a class="brand" href="#top"><img src="mark.png" alt="">Nath Foundation</a>
+        <span class="fv" lang="sa">सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः</span>
+        <span class="motto">Serve · Learn · Realise</span>
+      </div>
+      <div>
+        <span class="label">Three paths</span>
+        <ul><li><a href="#seva">Seva</a></li><li><a href="#shiksha">Shiksha</a></li><li><a href="#darshan">Darshan</a></li></ul>
+      </div>
+      <div>
+        <span class="label">More</span>
+        <ul><li><a href="#watch">Channel</a></li><li><a href="#apps">Apps</a></li><li><a href="#join">Get involved</a></li></ul>
+      </div>
+    </div>
+    <div class="f-legal">
+      <span>© 2026 Abhinath Engineering and Consultants LLP (LLPIN AAU-4766). Nath Foundation is an initiative of the LLP.</span>
+      <a href="privacy.html">Privacy policy</a>
+    </div>
   </div>
 </footer>
 
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var GOLD = '#e9b13a', GOLDA = function (a) { return 'rgba(233,177,58,' + a + ')'; };
-  var MUTED = '#a99c84', TEXT = '#efe6d4';
+  var GOLD = '#FC6C26', GOLDA = function (a) { return 'rgba(252,108,38,' + a + ')'; };
+  var MUTED = '#5B4630', TEXT = '#FFF4D6', INK = '#21150B', RUST = '#C24E10';
 
   // triangle nav: light the vertex of the section in view
   var triEls = document.querySelectorAll('.tri [data-k]');
@@ -562,23 +701,23 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     var Y = function (y) { return h - pad - (y - lo) / (hi - lo) * (h - 2 * pad); };
     c.clearRect(0, 0, w, h);
     // grid + axes
-    c.strokeStyle = 'rgba(233,177,58,0.10)'; c.lineWidth = 1;
+    c.strokeStyle = 'rgba(33,21,11,0.08)'; c.lineWidth = 1;
     for (var g = 0; g <= 6; g++) { var gx = pad + g * (w - 2 * pad) / 6; c.beginPath(); c.moveTo(gx, pad); c.lineTo(gx, h - pad); c.stroke(); }
     for (var g2 = 0; g2 <= 4; g2++) { var gy = pad + g2 * (h - 2 * pad) / 4; c.beginPath(); c.moveTo(pad, gy); c.lineTo(w - pad, gy); c.stroke(); }
-    c.strokeStyle = 'rgba(169,156,132,0.5)';
+    c.strokeStyle = 'rgba(33,21,11,0.35)';
     if (lo < 0 && hi > 0) { c.beginPath(); c.moveTo(pad, Y(0)); c.lineTo(w - pad, Y(0)); c.stroke(); }
     if (F.x0 < 0 && F.x1 > 0) { c.beginPath(); c.moveTo(X(0), pad); c.lineTo(X(0), h - pad); c.stroke(); }
     // curve
-    c.strokeStyle = GOLD; c.lineWidth = 2.5; c.beginPath();
+    c.strokeStyle = RUST; c.lineWidth = 2.5; c.beginPath();
     xs.forEach(function (x, i) { i ? c.lineTo(X(x), Y(ys[i])) : c.moveTo(X(x), Y(ys[i])); }); c.stroke();
     // tangent
     var px = F.x0 + (F.x1 - F.x0) * slider.value / 1000, py = F.f(px), m = F.d(px), dx = (F.x1 - F.x0) * 0.16;
     c.save(); c.beginPath(); c.rect(pad, pad, w - 2 * pad, h - 2 * pad); c.clip();
-    c.strokeStyle = TEXT; c.lineWidth = 1.6; c.beginPath(); c.moveTo(X(px - dx), Y(py - m * dx)); c.lineTo(X(px + dx), Y(py + m * dx)); c.stroke();
-    c.setLineDash([3, 4]); c.strokeStyle = 'rgba(169,156,132,0.6)'; c.beginPath(); c.moveTo(X(px), Y(py)); c.lineTo(X(px), h - pad); c.stroke(); c.setLineDash([]);
+    c.strokeStyle = INK; c.lineWidth = 1.6; c.beginPath(); c.moveTo(X(px - dx), Y(py - m * dx)); c.lineTo(X(px + dx), Y(py + m * dx)); c.stroke();
+    c.setLineDash([3, 4]); c.strokeStyle = 'rgba(33,21,11,0.4)'; c.beginPath(); c.moveTo(X(px), Y(py)); c.lineTo(X(px), h - pad); c.stroke(); c.setLineDash([]);
     c.restore();
-    c.fillStyle = 'rgba(233,177,58,0.25)'; c.beginPath(); c.arc(X(px), Y(py), 11, 0, 6.29); c.fill();
-    c.fillStyle = GOLD; c.beginPath(); c.arc(X(px), Y(py), 5, 0, 6.29); c.fill();
+    c.fillStyle = 'rgba(252,108,38,0.28)'; c.beginPath(); c.arc(X(px), Y(py), 11, 0, 6.29); c.fill();
+    c.fillStyle = GOLD; c.beginPath(); c.arc(X(px), Y(py), 5, 0, 6.29); c.fill(); c.strokeStyle = INK; c.lineWidth = 1.5; c.stroke();
     c.fillStyle = MUTED; c.font = '12px Mukta, system-ui, sans-serif';
     c.fillText(fmt(F.x0), pad, h - 8); var t1 = fmt(F.x1); c.fillText(t1, w - pad - c.measureText(t1).width, h - 8);
     document.getElementById('valX').textContent = fmt(px);
@@ -613,13 +752,5 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   if (reduce) frame(4000); else requestAnimationFrame(frame);
 })();
 </script>
-  ...your existing content...
-
-<a href="https://whatsapp.com/channel/0029Vb4bsGG4yltHsDshbt1h" target="_blank" rel="noopener"
-   style="display:inline-block;background:#25D366;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px;">
-  📢 Follow our WhatsApp Channel
-</a>
-
 </body>
 </html>
-
