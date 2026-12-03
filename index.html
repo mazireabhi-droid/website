@@ -258,6 +258,8 @@ header.nav { position: sticky; top: 0; z-index: 20; background: rgba(12, 10, 7, 
 .duo > .card { padding: clamp(18px, 2.6vw, 28px); display: grid; gap: 14px; align-content: start; }
 .duo h2 { font-size: var(--step-2); color: var(--ink); }
 .film { display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; max-width: 100%; background: #000; }
+.film video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+.yt { font-weight: 600; font-size: 0.95rem; width: max-content; }
 .topics { display: flex; flex-wrap: wrap; gap: 8px; }
 .topics span { background: var(--vanilla); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 0.88rem; color: var(--muted); }
 .apps-card { background: var(--black) !important; border-color: var(--black) !important; }
@@ -534,7 +536,8 @@ footer .f-legal { display: flex; flex-wrap: wrap; justify-content: space-between
         <div class="card">
           <span class="eyebrow">The channel</span>
           <h2>Watch the introduction</h2>
-          <a class="film" href="https://www.youtube.com/results?search_query=Nath+Foundation" target="_blank" rel="noopener"><img src="intro-v3.jpg" alt="Nath Foundation introduction, watch on YouTube" style="width:100%;height:100%;object-fit:cover;display:block"></a>
+          <div class="film"><video src="intro-v3.mp4" poster="intro-v3.jpg" controls playsinline preload="metadata" aria-label="Nath Foundation introduction video"></video></div>
+          <a class="yt" href="https://www.youtube.com/results?search_query=Nath+Foundation" target="_blank" rel="noopener">More videos on YouTube →</a>
           <span class="label">Topics on the channel</span>
           <div class="topics" aria-label="Topics on the channel">
             <span>Derivatives</span><span>Integration</span><span>Probability</span><span>Newton's laws</span><span>Waves and sound</span><span>Chemical bonding</span><span>Genetics</span><span>Ecosystems</span><span>Supply and demand</span><span>Compound growth</span><span>Solar system</span>
