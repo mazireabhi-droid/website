@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-09",
   "developer": "Nath Foundation",
   "apps": [
     {
@@ -8,15 +8,26 @@
       "tagline": "LP, transportation, assignment, CPM, PERT and more, solved step by step",
       "color": "#16314F",
       "icon": "https://abhinathengineering.co.in/apps/orworkbench.png",
-      "play": "https://play.google.com/store/apps/details?id=in.co.abhinathengineering.orworkbench"
+      "play": "https://play.google.com/store/apps/details?id=in.co.abhinathengineering.orworkbench",
+      "package": "in.co.abhinathengineering.orworkbench"
     },
     {
       "id": "cashflow",
       "name": "Cash Flow Calculator",
       "tagline": "NPV, IRR, payback and project comparison, step by step",
-      "color": "#1C5FA8",
+      "color": "#B5501A",
       "icon": "https://abhinathengineering.co.in/apps/cashflow.png",
-      "play": "https://play.google.com/store/apps/details?id=in.co.abhinathengineering.cashflow"
+      "play": "https://play.google.com/store/apps/details?id=in.co.abhinathengineering.cashflow",
+      "package": "in.co.abhinathengineering.cashflow"
+    },
+    {
+      "id": "nathlab",
+      "name": "Nath Lab",
+      "tagline": "2D and 3D graphing with intersections, derivatives and integrals",
+      "color": "#0E7490",
+      "icon": "https://abhinathengineering.co.in/apps/nathlab.png",
+      "play": "",
+      "package": "in.co.abhinathengineering.nathlab"
     },
     {
       "id": "psychro",
@@ -24,7 +35,8 @@
       "tagline": "Psychrometric chart, air states and cooling coil load",
       "color": "#0072BD",
       "icon": "https://abhinathengineering.co.in/apps/psychro.png",
-      "play": ""
+      "play": "",
+      "package": ""
     },
     {
       "id": "shapemender",
@@ -32,7 +44,8 @@
       "tagline": "99-level shape-fitting puzzle game",
       "color": "#D95319",
       "icon": "https://abhinathengineering.co.in/apps/shapemender.png",
-      "play": ""
+      "play": "",
+      "package": ""
     }
   ]
 }

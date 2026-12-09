@@ -268,6 +268,14 @@ header.nav { position: sticky; top: 0; z-index: 20; background: rgba(12, 10, 7, 
 .apps-card .lede { color: var(--v-muted); font-size: 1.05rem; }
 .apps-card a { color: var(--orange); }
 .apps-card .soon { margin-top: auto; border-top: 1px solid var(--line-d); padding-top: 14px; color: var(--vanilla); }
+.app-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+.app-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line-d); border-radius: 14px; background: var(--black-2); }
+.app-list .ai { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; overflow: hidden; color: #fff; font-weight: 700; font-size: 1.1rem; }
+.app-list .ai img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.app-list b { display: block; color: var(--vanilla); font-size: 1rem; font-weight: 600; }
+.app-list small { display: block; color: var(--v-muted); font-size: 0.88rem; line-height: 1.35; }
+.app-list .st { display: inline-block; margin-top: 2px; font-size: 0.85rem; font-weight: 600; }
+.app-list .st-soon { color: var(--v-muted); }
 
 /* ---------- join ---------- */
 .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -547,6 +555,43 @@ footer .f-legal { display: flex; flex-wrap: wrap; justify-content: space-between
           <span class="eyebrow">Apps</span>
           <h2>Engineering and learning apps</h2>
           <p class="lede">We build small, focused apps for engineers and students: calculators and simulations that make technical ideas quick to use and easy to see. Our apps are published on Google Play by Abhinath Engineering and Consultants LLP under the developer name Nath Foundation.</p>
+          <ul class="app-list" id="appList" aria-label="Apps by Nath Foundation">
+            <li><span class="ai" style="background:#16314F"><img src="apps/orworkbench.png" alt=""></span><span><b>OR Workbench</b><small>LP, transportation, assignment, CPM, PERT and more, solved step by step</small><a class="st" href="https://play.google.com/store/apps/details?id=in.co.abhinathengineering.orworkbench" target="_blank" rel="noopener">Get it on Google Play</a></span></li>
+            <li><span class="ai" style="background:#B5501A"><img src="apps/cashflow.png" alt=""></span><span><b>Cash Flow Calculator</b><small>NPV, IRR, payback and project comparison, step by step</small><a class="st" href="https://play.google.com/store/apps/details?id=in.co.abhinathengineering.cashflow" target="_blank" rel="noopener">Get it on Google Play</a></span></li>
+            <li><span class="ai" style="background:#0E7490"><img src="apps/nathlab.png" alt=""></span><span><b>Nath Lab</b><small>2D and 3D graphing with intersections, derivatives and integrals</small><span class="st st-soon">Coming soon to Google Play</span></span></li>
+            <li><span class="ai" style="background:#0072BD">P</span><span><b>Psychro Workbench</b><small>Psychrometric chart, air states and cooling coil load</small><span class="st st-soon">Coming soon to Google Play</span></span></li>
+            <li><span class="ai" style="background:#D95319">S</span><span><b>Shape Mender</b><small>99-level shape-fitting puzzle game</small><span class="st st-soon">Coming soon to Google Play</span></span></li>
+          </ul>
+          <script>
+          (function () {
+            var ul = document.getElementById('appList');
+            if (!ul || !window.fetch) return;
+            fetch('apps.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+              if (!j || !Array.isArray(j.apps) || !j.apps.length) return;
+              ul.textContent = '';
+              j.apps.forEach(function (a) {
+                var li = document.createElement('li'), t = document.createElement('span'), m = document.createElement('span');
+                t.className = 'ai';
+                t.style.background = /^#[0-9a-fA-F]{3,8}$/.test(a.color || '') ? a.color : '#333';
+                t.textContent = String(a.name || '?').charAt(0);
+                if (/^https:\/\//.test(a.icon || '')) {
+                  var im = new Image(); im.alt = '';
+                  im.onload = function () { t.textContent = ''; t.appendChild(im); };
+                  im.src = a.icon.replace(/^https:\/\/abhinathengineering\.co\.in\//, '');
+                }
+                var b = document.createElement('b'), s = document.createElement('small');
+                b.textContent = String(a.name || ''); s.textContent = String(a.tagline || '');
+                m.appendChild(b); m.appendChild(s);
+                if (/^https:\/\/play\.google\.com\//.test(a.play || '')) {
+                  var l = document.createElement('a'); l.className = 'st'; l.href = a.play; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Get it on Google Play'; m.appendChild(l);
+                } else {
+                  var e = document.createElement('span'); e.className = 'st st-soon'; e.textContent = 'Coming soon to Google Play'; m.appendChild(e);
+                }
+                li.appendChild(t); li.appendChild(m); ul.appendChild(li);
+              });
+            }).catch(function () {});
+          })();
+          </script>
           <p class="soon">New apps are coming soon. Read our <a href="privacy.html">privacy policy</a>.</p>
         </div>
       </div>
