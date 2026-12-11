@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "developer": "Nath Foundation",
   "apps": [
     {
@@ -26,7 +26,7 @@
       "tagline": "2D and 3D graphing with intersections, derivatives and integrals",
       "color": "#0E7490",
       "icon": "https://abhinathengineering.co.in/apps/nathlab.png",
-      "play": "",
+      "play": "https://play.google.com/store/apps/details?id=in.co.abhinathengineering.nathlab",
       "package": "in.co.abhinathengineering.nathlab"
     },
     {
