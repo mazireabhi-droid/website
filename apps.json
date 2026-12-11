@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "developer": "Nath Foundation",
   "apps": [
     {
@@ -33,10 +33,10 @@
       "id": "psychro",
       "name": "Psychro Workbench",
       "tagline": "Psychrometric chart, air states and cooling coil load",
-      "color": "#0072BD",
+      "color": "#064E3B",
       "icon": "https://abhinathengineering.co.in/apps/psychro.png",
       "play": "",
-      "package": ""
+      "package": "in.co.abhinathengineering.psychro"
     },
     {
       "id": "shapemender",
